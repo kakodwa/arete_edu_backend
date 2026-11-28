@@ -1,5 +1,8 @@
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+from arete_core.flutter_views import flutter_web
 from django.views.generic import RedirectView
 from .admin_portal_views import (
     admin_login_view,
@@ -24,4 +27,11 @@ urlpatterns = [
     path('api/admissions/', include('admissions.urls')),
     path('api/exams/', include('exams.urls')),
     path('api/payments/', include('payments.urls')),
+
+      path("app/", flutter_web, name="flutter_web"),
+      path("app/<path:path>", flutter_web),
 ]
+
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
